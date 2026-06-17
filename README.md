@@ -26,3 +26,19 @@ npm install bootstrap --save
 
 ## Code Extension Snippet
 Search under snippet ES7 React/Redux/GraphQL/React-Native
+
+## Header Component
+Search BootStrap 5 Navbar and get Navbar component in Header.jsx
+
+# Development Steps
+Install react-router-dom library using NPM
+npm install react-router-dom --save
+Configure Routing in App Component
+import {BrowserRouter as Router, Route, Routes} from 'react-router-dom'
+Configure Route for ListEmployeeComponent
+Test Route for ListEmployeeComponent
+
+## Add Employee Component
+Using Cards
+Define State variables firstName,lastName,email
+onClickEnvent formsubmit

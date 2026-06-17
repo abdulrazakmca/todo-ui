@@ -1,6 +1,7 @@
 import React,{useEffect, useState} from 'react'
-import EmployeeService from '../services/EmployeeService';
-export default function ListEmpoloyeeComponent() {
+import EmployeeService, { deleteEmployeeService } from '../services/EmployeeService';
+import {useNavigate} from 'react-router-dom';
+export default function EmployeeComponent() {
     const employees = [
         {
             id: 1,
@@ -25,7 +26,13 @@ export default function ListEmpoloyeeComponent() {
     const [employeeList, setEmployeeList] = useState([]);
 
     useEffect(()=>{
-        //setEmployeeList(employees);
+        getEmployee();
+    },[]);
+   // const [employeeList, setEmployeeList] = React.useState(employees);
+   const navigator = useNavigate();
+
+   function getEmployee(){
+            //setEmployeeList(employees);
             //fetch data from backend and update the state variable with the data from backend.
             console.log("useEffect called");
             // axios.get("http://localhost:8080/api/ems/all").then((response)=>{
@@ -39,11 +46,36 @@ export default function ListEmpoloyeeComponent() {
             }).catch((error)=>{         
                 console.log(error);
             });
-    },[]);
-   // const [employeeList, setEmployeeList] = React.useState(employees);
+   }
+   function addNewEmployee(){
+    //To navigate one page to another page we can use useNavigate hook from react-router-dom package.
+    //navigate to add employee component
+    console.log("Add new employee button clicked");
+    navigator("/add-employee");
+   }
+
+   function handleUpdate(id){
+    console.log("********************8"+id);
+         navigator(`/edit-employee/${id}`);
+     // navigate(`/edit-employee/${id}`);
+   }
+
+   function handleDelete(id){
+    console.log("delete log"+id)
+    deleteEmployeeService(id).then((response)=>{
+        console.log("delete response", response.data);
+        // refresh list after successful delete
+        getEmployee();
+    }).catch((err)=>{
+        console.error(err);
+    });
+   
+   }
+
   return (
     <div className='container'>
-        <h1>Employee List</h1>
+        <h2 className='text-center'>Employee List</h2>
+        <button className="btn btn-primary mb-2" onClick={addNewEmployee}>Add Employee</button>
         <table className='table table-bordered table-striped'>
             <thead>
                 <tr>
@@ -51,6 +83,7 @@ export default function ListEmpoloyeeComponent() {
                     <th>First Name</th>
                     <th>Last Name</th>
                     <th>Email</th>
+                    <th>Actions</th>
                 </tr>
             </thead>            
             <tbody>
@@ -61,6 +94,11 @@ export default function ListEmpoloyeeComponent() {
                             <td>{employee.firstName}</td>
                             <td>{employee.lastName}</td>
                             <td>{employee.email}</td> 
+                            <td><button className='btn btn-info me-2' onClick={()=>handleUpdate(employee.id)}>Edit</button>
+                                
+                                <button className='btn btn-info' onClick={()=>handleDelete(employee.id)}>Delete</button>
+                            </td>
+                          
                         </tr>
                     )
                 }   

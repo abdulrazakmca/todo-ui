@@ -1,11 +1,19 @@
-import React from 'react'
 import axios from 'axios';
-const baseUrl = "http://localhost:8080/api/ems/all";
+const baseUrl = "http://localhost:8080/api/ems";
+const createEmployeeUrl = `${baseUrl}/create`;
 
-const EmployeeService = () => axios.get(baseUrl);
+export const getEmployee = (employeeId) => axios.get(`${baseUrl}/${employeeId}`);
+export const AddEmployeeService = (employee) => axios.post(createEmployeeUrl, employee);
+export const deleteEmployeeService=(employeeId) => axios.delete(`${baseUrl}/${employeeId}`);
 
+const EmployeeService = () => axios.get(`${baseUrl}/all`);
 
-export default EmployeeService
+export const UpdateEmployeeService =(employeeId,employeeObj) => axios.put(`${baseUrl}/${employeeId}`,employeeObj)
+export default EmployeeService;
+
+// export default EmployeeService
+// export { AddEmployeeService, getEmployee }
+
 
 
 // export default function EmployeeService() {
